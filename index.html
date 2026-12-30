@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en" data-theme="ink">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MFC Design System — Soft colour, sharp edges</title>
+  <meta name="description" content="A minimal design system built around #FA8072: italic serif headings, monospace paragraphs, frosted glass, no gradients and 0px radius.">
+  <meta name="theme-color" content="#0C0A09">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FA8072'/%3E%3Ctext x='31' y='49' font-family='Georgia,serif' font-style='italic' font-size='50' text-anchor='middle' fill='%231B0B08'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      try {
+        var saved = localStorage.getItem("mfc-theme");
+        if (saved === "ink" || saved === "paper") root.setAttribute("data-theme", saved);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17v.5"/></symbol>
+  </svg>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">MFC</span>
+        <span class="brand-sub">Design System</span>
+        <span class="sr-only">Back to top</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <a class="nav-link" href="#foundations">Foundations</a>
+        <a class="nav-link" href="#colour">Colour</a>
+        <a class="nav-link" href="#typography">Typography</a>
+        <a class="nav-link" href="#material">Material</a>
+        <a class="nav-link" href="#components">Components</a>
+      </nav>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Ink. Switch to Paper theme.">
+          <span class="theme-mark" aria-hidden="true"><i></i></span>
+          <span class="theme-label" id="theme-label">Ink</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-mark" aria-hidden="true"></span>MFC Design System · Version 1.0</p>
+          <h1 class="hero-title reveal" id="hero-title">Soft colour.<br><span class="accent">Sharp edges.</span></h1>
+          <p class="hero-lede reveal">A small design system built around one warm coral, frosted glass and two typefaces: an italic serif for headings, a monospace for everything else.</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn--primary btn--lg" href="#foundations">Explore the system <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <button class="btn btn--glass btn--lg" type="button" data-copy="#FA8072"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> Copy #FA8072</button>
+          </div>
+        </div>
+
+        <div class="hero-art reveal">
+          <div class="hero-slab" aria-hidden="true">
+            <span class="hero-slab-label">Salmon 500</span>
+            <span class="hero-slab-glyph">Aa</span>
+          </div>
+          <button class="hero-glass" type="button" data-copy="#FA8072">
+            <span class="hero-glass-label"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Anchor colour · Click to copy</span>
+            <span class="hero-glass-hex">#FA8072</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 FOUNDATIONS -->
+    <section class="section" id="foundations" aria-labelledby="foundations-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>01</span>Foundations</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="foundations-title">Four rules,<br><span class="accent">no exceptions.</span></h2>
+            <p class="section-intro">A small set of firm decisions keeps every MFC interface calm, recognisable and a little sharp.</p>
+          </div>
+        </header>
+
+        <div class="principles">
+          <article class="principle principle--anchor reveal">
+            <h3>Salmon leads.</h3>
+            <p>One coral carries the identity. Everything else is warm ink, bone or a quiet signal.</p>
+          </article>
+          <article class="principle glass reveal">
+            <h3>Two voices.</h3>
+            <p>Italic serif for headings. Monospace for every paragraph, label and control.</p>
+          </article>
+          <article class="principle glass reveal">
+            <h3>Glass, not gloss.</h3>
+            <p>Frosted panes, hairline borders and flat fills. No gradients pretending to be depth.</p>
+          </article>
+          <article class="principle glass reveal">
+            <h3>Cut every corner.</h3>
+            <p>Zero radius on everything, down to checkboxes, toggles and status marks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 COLOUR -->
+    <section class="section section--tint" id="colour" aria-labelledby="colour-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>02</span>Colour</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="colour-title">One coral,<br><span class="accent">carefully spent.</span></h2>
+            <p class="section-intro">Salmon 500 anchors every surface. Warm neutrals carry the layout, and colour is spent only where it means something.</p>
+          </div>
+        </header>
+
+        <div class="anchor-grid">
+          <button class="anchor-swatch reveal" type="button" data-copy="#FA8072">
+            <span class="anchor-label">Anchor · Salmon 500</span>
+            <span class="anchor-hex">#FA8072</span>
+            <span class="anchor-hint"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Click to copy</span>
+          </button>
+
+          <div class="anchor-info glass reveal">
+            <p class="panel-eyebrow">The anchor</p>
+            <h3 class="subheading">Salmon, with conviction.</h3>
+            <p>#FA8072 handles action, focus and emphasis. Warm neutrals do the quiet work around it.</p>
+            <div class="ratio">
+              <div class="ratio-head"><span>Colour balance</span><span>60 / 30 / 10</span></div>
+              <div class="ratio-bar" role="img" aria-label="Recommended balance: 60 percent Ink, 30 percent Salmon, 10 percent Bone">
+                <i class="ratio-ink" style="width:60%"></i><i class="ratio-salmon" style="width:30%"></i><i class="ratio-bone" style="width:10%"></i>
+              </div>
+              <ul class="ratio-legend">
+                <li><i class="legend-sq legend-sq--ink"></i>60% Ink</li>
+                <li><i class="legend-sq legend-sq--salmon"></i>30% Salmon</li>
+                <li><i class="legend-sq legend-sq--bone"></i>10% Bone</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette reveal">
+          <div class="palette-head">
+            <h3 class="subheading">Salmon</h3>
+            <span class="palette-note">Selected steps. Full ramp in <code>tokens.css</code>.</span>
+          </div>
+          <div class="swatch-grid">
+            <button class="swatch" type="button" data-copy="#FFE5DF">
+              <span class="swatch-chip on-light" style="background:#FFE5DF"></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 100</span><span class="swatch-hex">#FFE5DF</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#FFC8BD">
+              <span class="swatch-chip on-light" style="background:#FFC8BD"></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 200</span><span class="swatch-hex">#FFC8BD</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#FFAA9C">
+              <span class="swatch-chip on-light" style="background:#FFAA9C"></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 300</span><span class="swatch-hex">#FFAA9C</span></span>
+            </button>
+            <button class="swatch is-anchor" type="button" data-copy="#FA8072">
+              <span class="swatch-chip on-light" style="background:#FA8072"><span class="swatch-flag">Anchor</span></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 500</span><span class="swatch-hex">#FA8072</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#AC4236">
+              <span class="swatch-chip on-dark" style="background:#AC4236"></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 700</span><span class="swatch-hex">#AC4236</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#59231D">
+              <span class="swatch-chip on-dark" style="background:#59231D"></span>
+              <span class="swatch-meta"><span class="swatch-name">Salmon 900</span><span class="swatch-hex">#59231D</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="palette reveal">
+          <div class="palette-head">
+            <h3 class="subheading">Neutrals</h3>
+            <span class="palette-note">Warm ink to warm bone.</span>
+          </div>
+          <div class="swatch-grid">
+            <button class="swatch" type="button" data-copy="#F7F1EE">
+              <span class="swatch-chip on-light" style="background:#F7F1EE"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 50</span><span class="swatch-hex">#F7F1EE</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#EAE1DC">
+              <span class="swatch-chip on-light" style="background:#EAE1DC"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 100</span><span class="swatch-hex">#EAE1DC</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#A99B95">
+              <span class="swatch-chip on-light" style="background:#A99B95"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 300</span><span class="swatch-hex">#A99B95</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#625651">
+              <span class="swatch-chip on-dark" style="background:#625651"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 500</span><span class="swatch-hex">#625651</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#2E2725">
+              <span class="swatch-chip on-dark" style="background:#2E2725"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 700</span><span class="swatch-hex">#2E2725</span></span>
+            </button>
+            <button class="swatch" type="button" data-copy="#0C0A09">
+              <span class="swatch-chip on-dark" style="background:#0C0A09"></span>
+              <span class="swatch-meta"><span class="swatch-name">Ink 950</span><span class="swatch-hex">#0C0A09</span></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="palette-foot reveal">Success, warning, info and danger live in <code>tokens.css</code> as Moss, Amber, Tide and Ember. They signal state, never decoration.</p>
+      </div>
+    </section>
+
+    <!-- 03 TYPOGRAPHY -->
+    <section class="section" id="typography" aria-labelledby="typography-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>03</span>Typography</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="typography-title">A serif for feeling.<br><span class="accent">A mono for fact.</span></h2>
+            <p class="section-intro">Instrument Serif Italic gives headings a pulse. IBM Plex Mono keeps every paragraph precise.</p>
+          </div>
+        </header>
+
+        <div class="type-lab glass reveal">
+          <div class="type-lab-bar">
+            <div class="seg-control" role="group" aria-label="Typeface">
+              <button class="seg-btn is-active" type="button" data-type-mode="display" aria-pressed="true">Serif / Display</button>
+              <button class="seg-btn" type="button" data-type-mode="body" aria-pressed="false">Mono / Body</button>
+            </div>
+            <span class="type-lab-hint"><span class="square-bullet"></span>Click to edit</span>
+          </div>
+          <div class="type-lab-stage">
+            <div class="type-lab-text is-display" id="type-lab-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Editable type specimen">Warm light, hard edges.</div>
+          </div>
+          <div class="type-lab-foot">
+            <span id="type-lab-meta-a">Instrument Serif Italic</span>
+            <span id="type-lab-meta-b">Headings H1–H6</span>
+          </div>
+        </div>
+
+        <div class="type-layout">
+          <div class="type-scale glass reveal">
+            <div class="scale-row">
+              <div class="scale-meta"><span class="scale-tag">Display</span><span class="scale-spec">68–136px / 0.88</span></div>
+              <p class="scale-sample scale-sample--display">Soft colour.</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta"><span class="scale-tag">Heading 1</span><span class="scale-spec">48–80px / 0.95</span></div>
+              <p class="scale-sample scale-sample--h1">Sharp edges.</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta"><span class="scale-tag">Heading 2</span><span class="scale-spec">38–60px / 0.98</span></div>
+              <p class="scale-sample scale-sample--h2">A serif for feeling.</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta"><span class="scale-tag">Paragraph</span><span class="scale-spec">15px / 1.72 / 68ch</span></div>
+              <p class="scale-sample scale-sample--body">Good interfaces explain themselves. Short sentences, left aligned, set in mono.</p>
+            </div>
+            <div class="scale-row">
+              <div class="scale-meta"><span class="scale-tag">Label</span><span class="scale-spec">11px / 600 / +0.12em</span></div>
+              <p class="scale-sample scale-sample--label">Section / Overview</p>
+            </div>
+          </div>
+
+          <aside class="rule-card glass reveal" aria-label="Typography rules">
+            <p class="panel-eyebrow">Rules</p>
+            <h3 class="subheading">Use them like this.</h3>
+            <ul class="rule-list">
+              <li>Every heading, H1 to H6, is Instrument Serif Italic at weight 400.</li>
+              <li>Paragraphs, labels, buttons and fields are always IBM Plex Mono.</li>
+              <li>Keep body copy between 52 and 68 characters per line.</li>
+              <li>Never swap their roles, bold the serif or set long text in italic.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 MATERIAL -->
+    <section class="section section--tint" id="material" aria-labelledby="material-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>04</span>Material</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="material-title">Frosted,<br><span class="accent">never glossy.</span></h2>
+            <p class="section-intro">Three depths of glass, each a translucent fill with backdrop blur, a 1px border and one quiet highlight.</p>
+          </div>
+        </header>
+
+        <div class="glass-stage reveal">
+          <div class="stage-bg" aria-hidden="true">
+            <div class="stage-slab"></div>
+            <span class="stage-glyph">Aa</span>
+            <div class="stage-block"></div>
+          </div>
+
+          <article class="glass-card glass-a">
+            <span class="glass-card-label">01 · Quiet</span>
+            <h3>Thin mist.</h3>
+            <p>For chips, headers and quiet separation.</p>
+            <span class="glass-card-spec">8px blur</span>
+          </article>
+          <article class="glass-card glass-b">
+            <span class="glass-card-label">02 · House</span>
+            <h3>House glass.</h3>
+            <p>The default pane for cards and navigation.</p>
+            <span class="glass-card-spec">20px blur</span>
+          </article>
+          <article class="glass-card glass-c">
+            <span class="glass-card-label">03 · Deep</span>
+            <h3>Deep frost.</h3>
+            <p>For dialogs and overlays above busy content.</p>
+            <span class="glass-card-spec">32px blur</span>
+          </article>
+        </div>
+
+        <div class="material-notes">
+          <div class="code-card glass reveal">
+            <div class="code-head">
+              <h3 class="subheading">The recipe</h3>
+              <button class="copy-btn" type="button" data-copy-target="#glass-code"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+            </div>
+            <pre class="code-block" tabindex="0" aria-label="Glass CSS recipe"><code id="glass-code"><span class="tok-sel">.glass</span> {
+  <span class="tok-prop">background</span>: <span class="tok-val">var(--glass-bg)</span>;
+  <span class="tok-prop">border</span>: <span class="tok-val">1px solid var(--glass-border)</span>;
+  <span class="tok-prop">backdrop-filter</span>: <span class="tok-fn">blur</span>(<span class="tok-val">20px</span>) <span class="tok-fn">saturate</span>(<span class="tok-val">140%</span>);
+  <span class="tok-prop">box-shadow</span>: <span class="tok-val">inset 0 1px 0 var(--glass-highlight),
+              var(--glass-shadow)</span>;
+  <span class="tok-prop">border-radius</span>: <span class="tok-val">0</span>;
+}</code></pre>
+          </div>
+
+          <div class="material-rules glass reveal">
+            <h3 class="subheading">Keep it frosted.</h3>
+            <ul class="rule-list">
+              <li>Glass floats over content, never behind body copy.</li>
+              <li>Use one or two panes at most. Every pane gets a 1px edge and a solid fallback.</li>
+              <li>Over bright fills, tint the glass with ink so text keeps its contrast.</li>
+            </ul>
+            <div class="radius-oath">
+              <span class="radius-oath-zero">0px</span>
+              <p>Every corner, every control. No exceptions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 COMPONENTS -->
+    <section class="section" id="components" aria-labelledby="components-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span>05</span>Components</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="components-title">A kit with its<br><span class="accent">corners cut.</span></h2>
+            <p class="section-intro">A small kit built from the same decisions: glass fills, hairline borders, monospace copy and square geometry.</p>
+          </div>
+        </header>
+
+        <div class="component-grid">
+          <!-- Buttons -->
+          <article class="panel glass reveal" aria-labelledby="panel-buttons-title">
+            <div class="panel-head"><span class="panel-id">A</span><h3 id="panel-buttons-title">Buttons</h3></div>
+            <div class="panel-body">
+              <p class="panel-note">Salmon for the primary action. Glass and hairline borders for everything else.</p>
+              <div class="btn-stack">
+                <div class="btn-row">
+                  <button class="btn btn--primary" type="button" data-toast="Primary action triggered.">Primary action <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button class="btn btn--glass" type="button" data-open-dialog="demo-dialog">Open dialog</button>
+                  <button class="btn btn--ghost" type="button" data-toast="Ghost action triggered.">Ghost</button>
+                  <button class="btn btn--danger" type="button" data-toast="Destructive action stopped before anything broke.">Delete</button>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn--glass btn--icon" type="button" aria-label="Share" data-toast="Share button pressed."><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg></button>
+                  <button class="btn btn--primary" type="button" disabled>Disabled</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Form controls -->
+          <article class="panel glass reveal" aria-labelledby="panel-forms-title">
+            <div class="panel-head"><span class="panel-id">B</span><h3 id="panel-forms-title">Form controls</h3></div>
+            <div class="panel-body">
+              <form class="demo-form" id="demo-form" novalidate>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="workspace-name">Workspace name</label>
+                    <input id="workspace-name" name="workspace-name" type="text" value="Atelier North" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="workspace-theme">Theme</label>
+                    <div class="select-wrap">
+                      <select id="workspace-theme" name="workspace-theme">
+                        <option value="ink" selected>Ink / dark</option>
+                        <option value="paper">Paper / light</option>
+                      </select>
+                      <svg class="icon select-chevron" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="choice-row">
+                  <label class="check">
+                    <input type="checkbox" checked>
+                    <span class="box" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <span>Sync tokens</span>
+                  </label>
+                  <fieldset class="radio-set">
+                    <legend>Density</legend>
+                    <label class="check check--radio">
+                      <input type="radio" name="density" value="comfortable" checked>
+                      <span class="box" aria-hidden="true"><i></i></span>
+                      <span>Comfortable</span>
+                    </label>
+                    <label class="check check--radio">
+                      <input type="radio" name="density" value="compact">
+                      <span class="box" aria-hidden="true"><i></i></span>
+                      <span>Compact</span>
+                    </label>
+                  </fieldset>
+                  <label class="switch">
+                    <span class="switch-label">Motion</span>
+                    <input type="checkbox" checked>
+                    <span class="switch-track" aria-hidden="true"><i></i></span>
+                  </label>
+                </div>
+              </form>
+            </div>
+          </article>
+
+          <!-- Feedback -->
+          <article class="panel glass reveal" aria-labelledby="panel-feedback-title">
+            <div class="panel-head"><span class="panel-id">C</span><h3 id="panel-feedback-title">Feedback</h3></div>
+            <div class="panel-body">
+              <div class="tag-row">
+                <span class="tag tag--solid">V1.0</span>
+                <span class="tag tag--salmon">New</span>
+                <span class="tag"><i class="tag-dot tag-dot--success"></i>Live</span>
+                <span class="tag">Beta</span>
+              </div>
+              <div class="alert alert--success" role="status">
+                <span class="alert-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                <div><strong>Tokens synced.</strong><p>All four applications are on v1.0.</p></div>
+              </div>
+              <div class="progress-row">
+                <div class="progress-head"><span>Migration</span><span>72%</span></div>
+                <div class="progress-track" role="progressbar" aria-label="Migration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i style="width:72%"></i></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Navigation -->
+          <article class="panel glass reveal" aria-labelledby="panel-navigation-title">
+            <div class="panel-head"><span class="panel-id">D</span><h3 id="panel-navigation-title">Navigation</h3></div>
+            <div class="panel-body">
+              <div class="tabs-demo" data-tabs>
+                <div class="tabs" role="tablist" aria-label="Project views">
+                  <button class="tab is-active" type="button" role="tab" id="tab-overview" aria-controls="tab-panel-overview" aria-selected="true">Overview</button>
+                  <button class="tab" type="button" role="tab" id="tab-tokens" aria-controls="tab-panel-tokens" aria-selected="false" tabindex="-1">Tokens</button>
+                  <button class="tab" type="button" role="tab" id="tab-components" aria-controls="tab-panel-components" aria-selected="false" tabindex="-1">Components</button>
+                </div>
+                <div class="tab-panels">
+                  <div class="tab-panel" role="tabpanel" id="tab-panel-overview" aria-labelledby="tab-overview" tabindex="0">
+                    <p>A shared foundation for every MFC application: tokens, type and components that ship as one.</p>
+                  </div>
+                  <div class="tab-panel" role="tabpanel" id="tab-panel-tokens" aria-labelledby="tab-tokens" tabindex="0" hidden>
+                    <p>One anchor colour, two atmospheres and a 4px spacing grid. Import <code>tokens.css</code> and the system follows.</p>
+                  </div>
+                  <div class="tab-panel" role="tabpanel" id="tab-panel-components" aria-labelledby="tab-components" tabindex="0" hidden>
+                    <p>Buttons, fields, tables and dialogs. Square, frosted and keyboard-friendly.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Data table -->
+          <article class="panel panel--wide glass reveal" aria-labelledby="panel-table-title">
+            <div class="panel-head"><span class="panel-id">E</span><h3 id="panel-table-title">Data table</h3></div>
+            <div class="panel-body">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="app-cell"><i class="app-glyph app-glyph--salmon">M</i><strong>mfc.pw</strong></span></td>
+                      <td><span class="status status--success"><i></i>Live</span></td>
+                      <td>2 min ago</td>
+                      <td><button class="row-action" type="button" data-toast="Opening mfc.pw (demo)." aria-label="Open mfc.pw"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><span class="app-cell"><i class="app-glyph">P</i><strong>mfc pages</strong></span></td>
+                      <td><span class="status status--success"><i></i>Live</span></td>
+                      <td>1 hr ago</td>
+                      <td><button class="row-action" type="button" data-toast="Opening mfc pages (demo)." aria-label="Open mfc pages"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><span class="app-cell"><i class="app-glyph">M</i><strong>MetroHop</strong></span></td>
+                      <td><span class="status status--accent"><i></i>Beta</span></td>
+                      <td>Yesterday</td>
+                      <td><button class="row-action" type="button" data-toast="Opening MetroHop (demo)." aria-label="Open MetroHop"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                    </tr>
+                    <tr>
+                      <td><span class="app-cell"><i class="app-glyph">S</i><strong>Salmon UI Kit</strong></span></td>
+                      <td><span class="status status--muted"><i></i>Draft</span></td>
+                      <td>Last week</td>
+                      <td><button class="row-action" type="button" data-toast="Opening Salmon UI Kit (demo)." aria-label="Open Salmon UI Kit"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADOPT -->
+    <section class="adopt" id="adopt" aria-labelledby="adopt-title">
+      <div class="container adopt-grid">
+        <div class="adopt-copy reveal">
+          <h2 id="adopt-title">The salmon standard,<br>ready to ship.</h2>
+          <p>Import the tokens, load the two typefaces and build everything square. Plain CSS and vanilla JavaScript, no framework required.</p>
+          <div class="adopt-actions">
+            <a class="btn btn--ink btn--lg" href="styles/tokens.css" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download tokens.css</a>
+            <button class="btn btn--outline-ink btn--lg" type="button" id="copy-tokens-json"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy tokens.json</span></button>
+          </div>
+        </div>
+        <div class="adopt-art reveal" aria-hidden="true"><span class="adopt-aa">Aa</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">MFC</span>
+          <span class="sr-only">Back to top</span>
+        </a>
+        <p>One coral, two typefaces, frosted glass and square corners.</p>
+      </div>
+      <nav class="footer-col" aria-label="System">
+        <h3>System</h3>
+        <a href="#foundations">Foundations</a>
+        <a href="#colour">Colour</a>
+        <a href="#typography">Typography</a>
+        <a href="#material">Material</a>
+        <a href="#components">Components</a>
+      </nav>
+      <nav class="footer-col" aria-label="Resources">
+        <h3>Resources</h3>
+        <a href="styles/tokens.css" download>tokens.css</a>
+        <a href="tokens.json" download>tokens.json</a>
+        <a href="README.md">Guidelines</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 MFC</span>
+      <span>#FA8072 / 0px</span>
+      <a href="#top" class="footer-top">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="demo-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <span class="dialog-kicker">Confirm</span>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <h3 id="dialog-title">Publish this release?</h3>
+      <p>Your changes will go live to every MFC application using the shared tokens.</p>
+      <div class="dialog-actions">
+        <button class="btn btn--ghost" type="button" data-close-dialog>Cancel</button>
+        <button class="btn btn--primary" type="button" data-confirm-dialog>Publish release <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="application/json" id="tokens-data">
+  {
+    "name": "MFC Design System",
+    "version": "1.0.0",
+    "radius": "0px",
+    "color": {
+      "salmon": { "50": "#FFF4F1", "100": "#FFE5DF", "200": "#FFC8BD", "300": "#FFAA9C", "400": "#FD9284", "500": "#FA8072", "600": "#E46657", "700": "#AC4236", "800": "#85342C", "900": "#59231D", "950": "#2C110D" },
+      "ink": { "50": "#F7F1EE", "100": "#EAE1DC", "200": "#CFC3BD", "300": "#A99B95", "400": "#83756F", "500": "#625651", "600": "#463D39", "700": "#2E2725", "800": "#1E1918", "900": "#141110", "950": "#0C0A09" },
+      "functional": { "moss": "#8FA98A", "amber": "#E5B567", "tide": "#88B0C8", "ember": "#DE5D5A" }
+    },
+    "typography": {
+      "display": { "family": "Instrument Serif", "style": "italic", "weight": 400, "tracking": "-0.03em", "leading": 0.88 },
+      "body": { "family": "IBM Plex Mono", "style": "normal", "weight": 400, "size": "15px", "leading": 1.72, "measure": "68ch" },
+      "label": { "family": "IBM Plex Mono", "style": "normal", "weight": 600, "size": "11px", "tracking": "0.12em", "transform": "uppercase" }
+    },
+    "glass": { "blur": "20px", "saturate": "140%", "border": "1px", "radius": "0px" },
+    "spacing": { "base": "4px", "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128] },
+    "semantic": {
+      "ink": { "bg": "#0C0A09", "surface": "#141110", "text": "#F7F1EE", "textMuted": "#B7A9A3", "accent": "#FA8072", "accentText": "#FD9284", "onAccent": "#1B0B08", "focus": "#FFAA9C" },
+      "paper": { "bg": "#F4EDE9", "surface": "#FBF7F4", "text": "#181211", "textMuted": "#665954", "accent": "#FA8072", "accentText": "#AC4236", "onAccent": "#1B0B08", "focus": "#AC4236" }
+    }
+  }
+  </script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>
