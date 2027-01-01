@@ -278,7 +278,8 @@ The **06 Dashboard** section of `index.html` is the reference composition for an
 - The theme shortcut `T` is ignored while typing in an input, textarea, select or editable specimen.
 - Decorative keycap hints, icon-sheet glyphs, graphic ornaments and hatch/spinner glyph layers are `aria-hidden`; the real keyboard behaviour and `role="progressbar"` values carry the accessible name and state. Unknown progress omits `aria-valuenow`.
 - Editable specimens keep native text-editing behaviour.
-- All scroll-reveal motion is skipped under `prefers-reduced-motion: reduce`; animations collapse to 0.01ms. The braille spinner freezes on its first frame and hatch crawls stop.
+- All scroll-reveal motion is skipped under `prefers-reduced-motion: reduce`; animations collapse to 0.01ms and delays drop to 0ms. The braille spinner freezes on its first frame and hatch crawls stop.
+- Simple motion is part of the field guide: sections fade and rise on scroll; swatch grids, glass cards and dashboard cards cascade in 40–70ms steps; the colour-ratio bar draws left to right; section hairlines draw from the left; metric figures count up once when revealed; tab panels fade and rise on switch. Under reduced motion, reveals render at once and counters keep their final values.
 - Touch targets are at least 32px for compact controls (34px `btn--sm`) and 42–52px for primary actions.
 - Content remains usable without backdrop blur via the solid fallbacks.
 

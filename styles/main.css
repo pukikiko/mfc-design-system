@@ -235,6 +235,60 @@ main {
   transform: none;
 }
 
+/* Simple reveal choreography: drawn rules and bars, staggered children. */
+.js .section-head.reveal .section-kicker::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-slow) var(--ease-out) 0.15s;
+}
+.js .section-head.reveal.is-visible .section-kicker::after {
+  transform: scaleX(1);
+}
+
+.js .anchor-info.reveal .ratio-bar i {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-out);
+}
+.js .anchor-info.reveal.is-visible .ratio-bar i {
+  transform: scaleX(1);
+}
+.js .anchor-info.reveal .ratio-bar i:nth-child(2) { transition-delay: 120ms; }
+.js .anchor-info.reveal .ratio-bar i:nth-child(3) { transition-delay: 240ms; }
+
+.js .palette.reveal .swatch,
+.js .glass-stage.reveal .glass-card,
+.js .dashboard-frame.reveal > .metric-strip,
+.js .dashboard-frame.reveal .dash-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.js .palette.reveal.is-visible .swatch,
+.js .glass-stage.reveal.is-visible .glass-card,
+.js .dashboard-frame.reveal.is-visible > .metric-strip,
+.js .dashboard-frame.reveal.is-visible .dash-card {
+  opacity: 1;
+  transform: none;
+}
+.js .palette.reveal .swatch:nth-child(2) { transition-delay: 40ms; }
+.js .palette.reveal .swatch:nth-child(3) { transition-delay: 80ms; }
+.js .palette.reveal .swatch:nth-child(4) { transition-delay: 120ms; }
+.js .palette.reveal .swatch:nth-child(5) { transition-delay: 160ms; }
+.js .palette.reveal .swatch:nth-child(6) { transition-delay: 200ms; }
+
+.js .glass-stage.reveal .glass-card:nth-child(3) { transition-delay: 70ms; }
+.js .glass-stage.reveal .glass-card:nth-child(4) { transition-delay: 140ms; }
+
+.js .dashboard-frame.reveal .dash-col:nth-child(2) .dash-card:nth-child(1) { transition-delay: 80ms; }
+.js .dashboard-frame.reveal .dash-col:nth-child(1) .dash-card:nth-child(2) { transition-delay: 120ms; }
+.js .dashboard-frame.reveal .dash-col:nth-child(2) .dash-card:nth-child(2) { transition-delay: 160ms; }
+.js .dashboard-frame.reveal .dash-col:nth-child(2) .dash-card:nth-child(3) { transition-delay: 240ms; }
+
+.component-grid > .panel.reveal:nth-child(even) {
+  transition-delay: 70ms;
+}
+
 /* --------------------------------------------------------------------------
    3. Buttons
    -------------------------------------------------------------------------- */
@@ -2148,6 +2202,13 @@ main {
   font-size: 0.94em;
   white-space: nowrap;
 }
+.tab-panel:not([hidden]) {
+  animation: tabPanelIn var(--dur-base) var(--ease-out);
+}
+@keyframes tabPanelIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
 .tab-panel:focus-visible {
   outline-offset: -2px;
 }
@@ -3548,14 +3609,29 @@ main {
   *,
   *::before,
   *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+  .js .section-head.reveal .section-kicker::after,
+  .js .anchor-info.reveal .ratio-bar i,
+  .js .palette.reveal .swatch,
+  .js .glass-stage.reveal .glass-card,
+  .js .dashboard-frame.reveal > .metric-strip,
+  .js .dashboard-frame.reveal .dash-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tab-panel:not([hidden]) {
+    animation: none;
   }
   .hatch-progress.is-unknown .hatch-layer--done::before,
   .hatch-progress[data-animating="true"] .hatch-layer--done::before,
@@ -3578,8 +3654,19 @@ main {
     background: #fff;
     color: #111;
   }
-  .js .reveal {
+  .js .reveal,
+  .js .section-head.reveal .section-kicker::after,
+  .js .anchor-info.reveal .ratio-bar i,
+  .js .palette.reveal .swatch,
+  .js .glass-stage.reveal .glass-card,
+  .js .dashboard-frame.reveal > .metric-strip,
+  .js .dashboard-frame.reveal .dash-card {
     opacity: 1;
     transform: none;
+  }
+  .js .palette.reveal .swatch,
+  .js .glass-stage.reveal .glass-card,
+  .js .dashboard-frame.reveal .dash-card {
+    transition: none;
   }
 }

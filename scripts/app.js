@@ -138,6 +138,53 @@
     revealItems.forEach((item) => revealer.observe(item));
   }
 
+  /* Count-up figures ------------------------------------------------------- */
+  const metricValues = Array.from(document.querySelectorAll(".metric-value"));
+  if (!reduceMotion && metricValues.length && "IntersectionObserver" in window) {
+    const counters = metricValues
+      .map((el) => {
+        const match = el.textContent.trim().match(/^(\D*?)(\d+(?:\.\d+)?)(.*)$/);
+        if (!match) return null;
+        const [, prefix, number, suffix] = match;
+        const decimals = (number.split(".")[1] || "").length;
+        const padded = /^0\d/.test(number);
+        const target = parseFloat(number);
+        const format = (value) =>
+          `${prefix}${padded ? String(Math.round(value)).padStart(number.length, "0") : value.toFixed(decimals)}${suffix}`;
+        return { el, target, format };
+      })
+      .filter(Boolean);
+
+    if (counters.length) {
+      const runCounter = (counter) => {
+        const duration = 900;
+        const startTime = performance.now();
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.el.textContent = progress < 1
+            ? counter.format(counter.target * eased)
+            : counter.format(counter.target);
+          if (progress < 1) window.requestAnimationFrame(step);
+        };
+        window.requestAnimationFrame(step);
+      };
+
+      const counterObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const counter = counters.find((item) => item.el === entry.target);
+            if (counter) runCounter(counter);
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.01 }
+      );
+      counters.forEach((counter) => counterObserver.observe(counter.el));
+    }
+  }
+
   /* Toasts ----------------------------------------------------------------- */
   const toastRegion = document.getElementById("toast-region");
 
