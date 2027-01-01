@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">MFC Design System — Soft colour. Sharp edges.</title>
+  <desc id="desc">A dark banner in the MFC Design System style: italic serif headline in bone and salmon, monospace labels, a salmon slab with an italic Aa, and a dark glass card showing the anchor colour #FA8072.</desc>
+
+  <rect width="1600" height="600" fill="#0C0A09"/>
+
+  <!-- Hairline separator -->
+  <line x1="890" y1="64" x2="890" y2="556" stroke="#F7F1EE" stroke-opacity="0.1"/>
+
+  <!-- Eyebrow -->
+  <rect x="80" y="82" width="9" height="9" fill="#FA8072"/>
+  <text x="104" y="93" fill="#B7A9A3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="16" font-weight="600" letter-spacing="2.4">MFC DESIGN SYSTEM · V1.2</text>
+
+  <!-- Headline -->
+  <text x="72" y="256" fill="#F7F1EE" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="144" letter-spacing="-4">Soft colour.</text>
+  <text x="72" y="390" fill="#FA8072" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="144" letter-spacing="-4">Sharp edges.</text>
+
+  <!-- Lede -->
+  <text x="80" y="458" fill="#B7A9A3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="19">One anchor colour. Two typefaces. Zero radius.</text>
+  <text x="80" y="488" fill="#948680" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15">Italic serif headings, monospace copy, frosted glass and soft shadows.</text>
+
+  <!-- Spec chips -->
+  <g font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.5" fill="#B7A9A3">
+    <rect x="80" y="520" width="112" height="36" fill="#FFF4F0" fill-opacity="0.04" stroke="#F7F1EE" stroke-opacity="0.25"/>
+    <text x="94" y="543">1 ACCENT</text>
+    <rect x="200" y="520" width="146" height="36" fill="#FFF4F0" fill-opacity="0.04" stroke="#F7F1EE" stroke-opacity="0.25"/>
+    <text x="214" y="543">2 TYPEFACES</text>
+    <rect x="354" y="520" width="122" height="36" fill="#FFF4F0" fill-opacity="0.04" stroke="#F7F1EE" stroke-opacity="0.25"/>
+    <text x="368" y="543">0PX RADIUS</text>
+    <rect x="484" y="520" width="104" height="36" fill="#FFF4F0" fill-opacity="0.04" stroke="#F7F1EE" stroke-opacity="0.25"/>
+    <text x="498" y="543">2 THEMES</text>
+  </g>
+
+  <!-- Crop-mark frame -->
+  <g fill="none" stroke="#F7F1EE" stroke-opacity="0.28" stroke-width="2">
+    <path d="M890 88V58h30"/>
+    <path d="M1530 58h30v30"/>
+    <path d="M890 532v30h30"/>
+    <path d="M1530 562h30v-30"/>
+  </g>
+
+  <!-- Salmon slab -->
+  <rect x="1040" y="84" width="480" height="404" fill="#FA8072"/>
+  <text x="1066" y="124" fill="#1B0B08" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="15" font-weight="600" letter-spacing="2">SALMON 500</text>
+  <text x="1494" y="124" fill="#1B0B08" fill-opacity="0.72" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="1.6">ANCHOR COLOUR</text>
+  <text x="1052" y="430" fill="#1B0B08" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="330" letter-spacing="-14">Aa</text>
+  <rect x="1066" y="452" width="64" height="4" fill="#1B0B08"/>
+
+  <!-- Dark glass card -->
+  <g>
+    <rect x="930" y="340" width="420" height="196" fill="#141110" fill-opacity="0.95" stroke="#F7F1EE" stroke-opacity="0.26"/>
+    <line x1="931" y1="341.5" x2="1349" y2="341.5" stroke="#F7F1EE" stroke-opacity="0.18"/>
+    <rect x="956" y="371" width="7" height="7" fill="#FA8072"/>
+    <text x="974" y="379" fill="#B7A9A3" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.6">ANCHOR COLOUR · CLICK TO COPY</text>
+    <text x="948" y="464" fill="#F7F1EE" font-family="Georgia, 'Times New Roman', Times, serif" font-style="italic" font-size="76" letter-spacing="-2">#FA8072</text>
+    <text x="956" y="508" fill="#948680" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="500" letter-spacing="1.4">--salmon-500 · INK THEME</text>
+  </g>
+
+  <!-- Footer mark -->
+  <text x="1560" y="588" fill="#948680" text-anchor="end" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.6">THE SALMON STANDARD · 2026</text>
+</svg>

@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="assets/readme-banner.svg" alt="MFC Design System — Soft colour. Sharp edges. Salmon 500, italic serif headings, monospace copy and square corners." width="100%">
+</p>
+
 # MFC Design System — The Salmon Standard
 
 **Version 1.2 · 2026**
+
+[Field guide](index.html) · [tokens.css](styles/tokens.css) · [tokens.json](tokens.json) · [Guidelines](#contents)
 
 A small, opinionated interface language for every MFC application:
 
@@ -10,46 +16,132 @@ A small, opinionated interface language for every MFC application:
 - **Surfaces** are frosted glass: translucent fills, backdrop blur, a 1px border and one inner highlight.
 - **Gradients** are effectively banned. Depth comes from blur, borders, flat colour blocks and traditional soft shadows.
 - **Corners** are square. Everywhere. `border-radius: 0`.
+- **Motion** is state-only: short reveals, 2% button scale hovers, drawn bars and one-time figure count-ups — never ambient loops.
 - **House extensions.** Slash-hatch progress, braille loading, square keycaps, mono section trails, metric strips, fact grids and calm empty states live here in Salmon Standard materials.
 
 Open [`index.html`](index.html) for the interactive field guide, live component specimens and the reference dashboard (`06 Dashboard`). The system is intentionally minimal: one accent, two typefaces, one glass recipe, square edges and soft elevation.
 
 ---
 
+## At a glance
+
+| Area | Standard |
+| --- | --- |
+| **Anchor colour** | `#FA8072` — Salmon 500, balanced 60 / 30 / 10 with Ink and Bone |
+| **Themes** | Ink (default dark) and Paper (light), driven by semantic tokens |
+| **Display type** | Instrument Serif Italic, weight 400 — never bold |
+| **Body type** | IBM Plex Mono, 400 / 500 / 600 — paragraphs, labels and controls |
+| **Geometry** | `border-radius: 0` everywhere, 4px spacing grid, soft drop shadows |
+| **Surfaces** | Three frosted-glass depths with solid fallbacks |
+| **House extensions** | Hatch progress, braille loading, square keycaps, section trails, metric strips, fact grids, empty states |
+| **Runtime** | Plain HTML, CSS and vanilla JavaScript — no dependencies, no build step |
+
+## Field guide map
+
+| Section | What lives there |
+| --- | --- |
+| **01 Foundations** | The four rules and how the interface expresses them |
+| **02 Colour** | Salmon anchor, ratio bar, six-step ramps and copyable swatches |
+| **03 Typography** | Editable type specimen, scale and typography rules |
+| **04 Material** | Three glass depths over a live backdrop and the CSS recipe |
+| **05 Components** | Buttons, forms, feedback, tabs, table, readouts, icons and ornaments |
+| **06 Dashboard** | Reference composition with chrome strip, metrics, queue and state cards |
+
+## Contents
+
+- [At a glance](#at-a-glance)
+- [Field guide map](#field-guide-map)
+- [1. Quick start](#1-quick-start)
+- [2. The four rules](#2-the-four-rules)
+- [3. Colour](#3-colour)
+- [4. Typography](#4-typography)
+- [5. Glass and geometry](#5-glass-and-geometry)
+- [6. Component guidelines](#6-component-guidelines)
+- [7. Dashboard guidelines](#7-dashboard-guidelines)
+- [8. Accessibility and motion](#8-accessibility-and-motion)
+- [9. Do and don't](#9-do-and-dont)
+- [10. Browser support](#10-browser-support)
+- [11. Repository layout](#11-repository-layout)
+- [12. Version notes](#12-version-notes)
+- [13. Contributing](#13-contributing)
+- [14. Fonts, credits and license](#14-fonts-credits-and-license)
+
+---
+
 ## 1. Quick start
 
-```html
-<link rel="stylesheet" href="styles/tokens.css">
-<link rel="stylesheet" href="styles/main.css">
-<!-- plus whatever app styles you write -->
+The field guide is a single static page — no build step, no framework, no dependencies.
+
+### Preview the field guide
+
+Clone the repository and either open [`index.html`](index.html) directly or serve it locally:
+
+```bash
+python3 -m http.server 8000
 ```
 
-```html
-<html lang="en" data-theme="ink">   <!-- default: dark -->
-<html lang="en" data-theme="paper"> <!-- alternate: light -->
-```
+Then open `http://localhost:8000`. Serving over `localhost` also enables the clipboard features; they fall back gracefully when the page is opened from `file://`.
 
-Copy `assets/fonts/` alongside your build, keeping `styles/tokens.css` at the same relative depth so the `../assets/fonts/...` URLs resolve. Then use the semantic tokens rather than raw hex values in application code:
+### Use the system in an app
 
-```css
-.card {
-  background: var(--glass-bg-strong);
-  border: 1px solid var(--glass-border-strong);
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
-  border-radius: var(--radius); /* 0px */
-}
-```
+1. **Copy the styles and fonts.** Keep the folder shape so the `../assets/fonts/...` URLs in `tokens.css` resolve:
+
+   ```text
+   styles/tokens.css
+   styles/main.css
+   assets/fonts/...
+   ```
+
+2. **Link the stylesheets** in your document head:
+
+   ```html
+   <link rel="stylesheet" href="styles/tokens.css">
+   <link rel="stylesheet" href="styles/main.css">
+   <!-- plus whatever app styles you write -->
+   ```
+
+3. **Pick a theme** on the root element. Ink is the default dark theme; Paper is the light alternate:
+
+   ```html
+   <html lang="en" data-theme="ink">   <!-- default: dark -->
+   <html lang="en" data-theme="paper"> <!-- alternate: light -->
+   ```
+
+4. **Style with semantic tokens** rather than raw hex values:
+
+   ```css
+   .card {
+     background: var(--glass-bg-strong);
+     border: 1px solid var(--glass-border-strong);
+     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+     box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+     border-radius: var(--radius); /* 0px */
+   }
+   ```
+
+Every component reads from the semantic layer, so switching `data-theme` between `ink` and `paper` changes the whole interface without touching component styles. The field guide also persists the choice in `localStorage` under `mfc-theme` and applies it before first paint.
+
+### Field guide shortcuts
+
+| Key | Action |
+| --- | --- |
+| `T` | Toggle Ink / Paper theme (ignored while typing) |
+| `/` | Focus the dashboard filter |
+| `←` `→` `Home` `End` | Move between tabs |
+| `Esc` | Close a dialog or menu, or clear the dashboard filter |
+
+### Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Interactive field guide, component specimens, icon & graphics sheet and reference dashboard |
-| `styles/tokens.css` | Fonts, raw palette, semantic tokens (Ink + Paper), spacing, shadows, motion |
-| `styles/main.css` | Entire field guide: base, hero, sections, components, dashboard, dialog, responsive rules |
-| `scripts/app.js` | Theme, shortcuts, navigation, copy-to-clipboard, editable specimen, tabs, dashboard filter, dialog, toasts |
-| `tokens.json` | Machine-readable token summary, including soft shadows and borrowed elements |
-| `assets/fonts/` | Self-hosted WOFF2 files and their SIL OFL licences |
+| [`index.html`](index.html) | Interactive field guide, component specimens, icon & graphics sheet and reference dashboard |
+| [`styles/tokens.css`](styles/tokens.css) | Fonts, raw palette, semantic tokens (Ink + Paper), spacing, shadows, motion |
+| [`styles/main.css`](styles/main.css) | Entire field guide: base, hero, sections, components, dashboard, dialog, responsive rules |
+| [`scripts/app.js`](scripts/app.js) | Theme, shortcuts, navigation, copy-to-clipboard, editable specimen, tabs, dashboard filter, dialog, toasts, count-ups |
+| [`tokens.json`](tokens.json) | Machine-readable token summary, including soft shadows and borrowed elements |
+| [`assets/fonts/`](assets/fonts) | Self-hosted WOFF2 files and their SIL OFL licences |
+| [`assets/readme-banner.svg`](assets/readme-banner.svg) | README banner graphic drawn from the same palette and type rules |
 
 The guide and its JavaScript are dependency-free. It works over any static server; some clipboard features need a secure context (`https://` or `localhost`), with a fallback for local files.
 
@@ -285,7 +377,7 @@ The **06 Dashboard** section of `index.html` is the reference composition for an
 
 ---
 
-## 9. Do / don't
+## 9. Do and don't
 
 | Do | Don't |
 | --- | --- |
@@ -301,9 +393,68 @@ The **06 Dashboard** section of `index.html` is the reference composition for an
 
 ---
 
-## 10. Fonts and credits
+## 10. Browser support
+
+- Built for current Chromium, Firefox and Safari; no legacy Internet Explorer support.
+- **Frosted glass:** browsers with `backdrop-filter` get the real blur; the `@supports not (...)` rules swap in solid fallbacks automatically.
+- **Dialog:** the modal demo uses native `<dialog>` and guards `showModal()` before wiring it up.
+- **Reveals and count-ups:** `IntersectionObserver` drives scroll reveals and metric figures. Without it, content renders immediately and figures keep their final values.
+- **Clipboard:** copy actions use the async Clipboard API on secure contexts and fall back to a selection-based copy for local files.
+- **No third-party runtime requests:** the two typefaces are self-hosted and the page ships zero dependencies.
+
+---
+
+## 11. Repository layout
+
+```text
+mfc-design-system/
+├── index.html              # Interactive field guide and reference dashboard
+├── tokens.json             # Machine-readable token summary
+├── README.md               # Guidelines and documentation
+├── styles/
+│   ├── tokens.css          # Fonts, palette, semantic tokens, spacing, shadows, motion
+│   └── main.css            # Field guide layout and component styles
+├── scripts/
+│   └── app.js              # Theme, navigation, copy, tabs, filter, dialog, toasts, count-ups
+└── assets/
+    ├── readme-banner.svg   # README hero graphic
+    └── fonts/              # Self-hosted WOFF2 files and SIL OFL licence texts
+```
+
+---
+
+## 12. Version notes
+
+### 1.2 — current
+
+- Soft, traditional drop shadows replace hard elevation; hover feedback uses a 2% scale.
+- Signature extensions: hatch progress, braille loading, square keycaps, section trails, metric strips, fact grids and calm empty states.
+- House icon set on a 24px grid plus four editorial graphic ornaments.
+- Reference dashboard with chrome strip, metric strip, filterable queue, rollout states and shortcuts rail.
+- Subtle field-guide motion: staggered reveals, drawn ratio bar and section rules, tab-panel transitions and one-time metric count-ups.
+- Ink and Paper themes, token JSON export and a polished interactive field guide.
+
+### 1.0
+
+- Initial Salmon Standard: palette, type system, glass recipes, square geometry and core controls.
+
+---
+
+## 13. Contributing
+
+- Keep changes inside the four rules: one salmon anchor, italic serif headings, monospace copy, square corners, no gradients and no hard-offset shadows.
+- Update tokens and field guide together: `styles/tokens.css`, `styles/main.css`, `tokens.json` and `index.html` should agree.
+- Stay dependency-free. New interactions should work from plain CSS and vanilla JavaScript and degrade gracefully without JavaScript or `backdrop-filter`.
+- Motion must stay state-only and collapse under `prefers-reduced-motion: reduce`.
+- Before opening a pull request, preview `index.html` in both Ink and Paper at desktop and narrow widths, and check keyboard focus, contrast and reduced-motion behaviour.
+
+---
+
+## 14. Fonts, credits and license
 
 - **Instrument Serif** — © 2022 The Instrument Serif Project Authors, SIL Open Font License 1.1 (`assets/fonts/OFL-InstrumentSerif.txt`).
 - **IBM Plex Mono** — © 2017 IBM Corp., SIL Open Font License 1.1 (`assets/fonts/OFL-IBMPlexMono.txt`).
 
 Both families are self-hosted from `assets/fonts/`. No third-party network requests are needed at runtime.
+
+**License:** The bundled typefaces are licensed under SIL Open Font License 1.1 — see the corresponding files in `assets/fonts/` for the full texts. No license has been declared for the repository's own code and documentation.
