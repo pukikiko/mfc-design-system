@@ -1,6 +1,6 @@
 # MFC Design System — The Salmon Standard
 
-**Version 1.0 · 2026**
+**Version 1.2 · 2026**
 
 A small, opinionated interface language for every MFC application:
 
@@ -8,10 +8,11 @@ A small, opinionated interface language for every MFC application:
 - **Paragraphs, labels and UI copy** are monospace: **IBM Plex Mono**.
 - **Colour** revolves around one anchor, **`#FA8072` (Salmon 500)**, with warm ink/bone neutrals and four quiet functional signals.
 - **Surfaces** are frosted glass: translucent fills, backdrop blur, a 1px border and one inner highlight.
-- **Gradients** are effectively banned. Depth comes from blur, borders, flat colour blocks and hard offset shadows.
+- **Gradients** are effectively banned. Depth comes from blur, borders, flat colour blocks and traditional soft shadows.
 - **Corners** are square. Everywhere. `border-radius: 0`.
+- **House extensions.** Slash-hatch progress, braille loading, square keycaps, mono section trails, metric strips, fact grids and calm empty states live here in Salmon Standard materials.
 
-Open [`index.html`](index.html) for the interactive field guide and live component specimens. The system is intentionally minimal: one accent, two typefaces, one glass recipe and square edges.
+Open [`index.html`](index.html) for the interactive field guide, live component specimens and the reference dashboard (`06 Dashboard`). The system is intentionally minimal: one accent, two typefaces, one glass recipe, square edges and soft elevation.
 
 ---
 
@@ -43,11 +44,11 @@ Copy `assets/fonts/` alongside your build, keeping `styles/tokens.css` at the sa
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Interactive field guide and component specimens |
-| `styles/tokens.css` | Fonts, raw palette, semantic tokens (Ink + Paper), spacing, motion |
-| `styles/main.css` | Entire field guide: base, hero, sections, components, dialog, responsive rules |
-| `scripts/app.js` | Theme, navigation, copy-to-clipboard, editable specimen, tabs, dialog, toasts |
-| `tokens.json` | Machine-readable token summary |
+| `index.html` | Interactive field guide, component specimens, icon & graphics sheet and reference dashboard |
+| `styles/tokens.css` | Fonts, raw palette, semantic tokens (Ink + Paper), spacing, shadows, motion |
+| `styles/main.css` | Entire field guide: base, hero, sections, components, dashboard, dialog, responsive rules |
+| `scripts/app.js` | Theme, shortcuts, navigation, copy-to-clipboard, editable specimen, tabs, dashboard filter, dialog, toasts |
+| `tokens.json` | Machine-readable token summary, including soft shadows and borrowed elements |
 | `assets/fonts/` | Self-hosted WOFF2 files and their SIL OFL licences |
 
 The guide and its JavaScript are dependency-free. It works over any static server; some clipboard features need a secure context (`https://` or `localhost`), with a fallback for local files.
@@ -57,7 +58,7 @@ The guide and its JavaScript are dependency-free. It works over any static serve
 ## 2. The four rules
 
 1. **Salmon leads.** `#FA8072` is always the loudest colour on the screen. It owns primary action, focus and brand marks. Nothing else competes with it.
-2. **Two voices.** Ideas go in italic serif headings. Explanations go in monospace paragraphs. Never swap their roles.
+2. **Two voices.** Ideas go in italic serif headings. Explanations go in monospace paragraphs. Figures in readouts share the serif voice; labels and captions stay mono. Never swap their roles.
 3. **Glass, not gloss.** Frosted panes only: translucent fill, blur, 1px border, 1px inner highlight. No glossy sheen, no fake bevels, no gradient fills.
 4. **Cut every corner.** `border-radius: 0` on every element, including inputs, images, scrollbars, dialogs, badges, checkboxes, radio buttons, toggles and status marks. "Round" status dots are 5–6px squares.
 
@@ -139,8 +140,10 @@ Rules:
 
 - All headings are italic serif. No bold, no synthetic italic, no alternate sans heading font.
 - Paragraphs and long-form copy are always monospace.
+- Large figures in readouts use Instrument Serif Italic with `tabular-nums`; their labels and captions stay mono.
 - Emphasis inside mono copy uses weight 500 or 600, never serif.
 - Labels are uppercase mono with tracking. Do not letter-space body copy.
+- Section kickers pair a serif italic Roman numeral with a short hairline rule before the uppercase mono label.
 - Never centre paragraphs longer than two lines.
 
 ---
@@ -162,55 +165,142 @@ Glass rules:
 - Never stack more than two glass panes. If a glass pane sits on another, the lower one must be solid or the upper one must be deep frost.
 - Over bright fills, smoke the glass with ink rather than lightening it, so light text keeps contrast (see `.glass-stage` tokens).
 - Always ship a fallback for browsers without `backdrop-filter`. The `@supports not (...)` pattern in `main.css` swaps in `--glass-solid`.
-- Depth is flat: solid blocks, hairlines, blur and hard offset shadows. **No gradient backgrounds, gradient text, gradient borders or gradient overlays.**
+- Depth is flat: solid blocks, hairlines, blur and soft shadows. **No gradient backgrounds, gradient text, gradient borders or gradient overlays.**
 - The page stays flat: no background textures, no noise, no decorative gradients. Surfaces are either `--bg`, `--bg-tint` or a single glass pane.
-- Radius is always `0px`. Hard shadows use square offsets: `4px 4px 0` for hover lift, `6–8px` for glass and dialogs.
+- Radius is always `0px`. Elevation uses traditional, blurred drop shadows: `--shadow-lift-sm` for small marks, `--shadow-lift` for hover lift, `--shadow-lift-lg` for large panes and dialogs. Never use hard-offset (0-blur) block shadows, and never tint a shadow salmon.
 
 ---
 
 ## 6. Component guidelines
 
-- **Buttons:** primary (solid salmon) is limited to one per surface. Secondary is glass, ghost is bordered transparent, danger is outline-only until hover. Height 42px by default, 52px for prominent actions. Labels are uppercase mono 10.5px with `0.1em` tracking. Hover lifts the button 2px with a `4px 4px 0` hard shadow. Disabled primary uses `--surface-raised` with faint text instead of a washed-out salmon.
+- **Buttons:** primary (solid salmon) is limited to one per surface. Secondary is glass, ghost is bordered transparent, danger is outline-only until hover. Height 42px by default, 52px for prominent actions, 34px (`btn--sm`) for dense dashboard toolbars. Labels are uppercase mono 10.5px with `0.1em` tracking. Hover lifts the button 2px with a soft `--shadow-lift` shadow; pressed returns it flat. Disabled primary uses `--surface-raised` with faint text instead of a washed-out salmon.
 - **Forms:** 44px fields, glass-tinted fill, 1px `--line-strong` border, 13px padding, square corners. Focus switches the border to salmon. Checkboxes are 16px squares with a check; radios are squares with an 8px inner square; toggles are 42×22px rectangles with a square knob. Labels are 9.5px uppercase mono above the field.
-- **Feedback:** tags are 26px rectangles, never pills. Status is a 6px square plus text. Alerts use a 3px coloured left border and a 24px square icon frame. Progress bars are single flat fills, 8px high.
-- **Tabs / navigation:** active tabs use a 2px salmon underline and a subtle glass fill. The header is a single glass bar; on small screens its links collapse into a glass menu sheet. Navigation stays flat and quiet: no pills, no breadcrumb ornaments.
+- **Feedback:** tags are 26px rectangles, never pills. Status is a 6px square plus text. Alerts use a 3px coloured left border and a 24px square icon frame. Progress uses the hatch track below.
+- **Hatch progress:** the track is a row of real `/` monospace glyphs, never a gradient fill. Completed slashes use `--accent`, pending/held work uses `--warning`, remainder uses `--line-strong`. `value` and `max` share units; `pendingValue` is held work, not completion. `value = null` fills the track and crawls one character per cycle (paused under reduced motion). Square corners, `role="progressbar"`, and unknown work omits `aria-valuenow`.
+- **Braille loading:** a pure-CSS spinner steps the ten braille frames in a 1em window. Pair it with visible text; it freezes on one frame under reduced motion. Never use a circular CSS spinner.
+- **Keycaps:** `Kbd` is a square 22px (18px compact) mono key with a 1px border, field fill and inset highlight. Group keys with 4px gaps. Show the shortcut next to the action or in a dashboard shortcuts rail; never shape keys as pills.
+- **Readouts:** a metric strip is a joined row of 3–4 square cells separated by 1px hairlines. Only the lead cell inverts to salmon with `--on-accent` text. Label is uppercase mono, figure is Instrument Serif Italic with `tabular-nums`, caption is faint mono. Fact grids are definition lists in square hairline boxes. No chart without a readable figure.
+- **Empty states:** lead with a small square mark, an italic serif line, one mono sentence and at most one action. Calm is the point; never fill empty space with illustration noise.
+- **Tabs / navigation:** active tabs use a 2px salmon underline and a subtle glass fill. The header is a single glass bar; on small screens its links collapse into a glass menu sheet. Navigation stays flat and quiet: no pills, no breadcrumb ornaments. Use square keycaps for real keyboard hints beside the control they operate.
 - **Tables:** uppercase 9.5px mono headers, 11px mono cells, hairline row dividers, salmon-tinted row hover, right-aligned icon actions. Tables scroll horizontally rather than collapsing, and become keyboard-focusable regions when they do.
-- **Dialogs:** native `<dialog>`, 32px blur, scrim = ink at 66% with 6px blur, 1px edge, 8px salmon hard offset, square corners. Escape, backdrop click and Cancel close.
+- **Dialogs:** native `<dialog>`, 32px blur, scrim = ink at 66% with 6px blur, 1px edge, soft `--shadow-lift-lg` elevation, square corners. Escape, backdrop click and Cancel close.
 - **Toasts:** bottom-right stack (full-width on mobile), deep glass fill, 3px coloured left border, square status mark, auto-dismiss after 3 seconds, `role="status"` live region.
-- **Icons:** 24px grid, 1.75px stroke, square caps and miter joins, no circular glyphs. A filled square denotes presence or active state.
+- **Icons:** 24px grid, 1.75px stroke, square caps and miter joins, no circular glyphs. A filled square denotes presence or active state. The sprite covers arrows, open, check, close, plus/minus, copy, download/upload, share, grid, alert, info, search, filter, sliders, columns, layers, server, clock, calendar, code, terminal, link, lock, edit, trash and expand. Icons are always paired with visible text or an accessible label; decorative icons are `aria-hidden`.
+- **Graphics:** four small editorial ornaments reuse existing materials and nothing else: `.ornament-rule` (hairline + three squares), `.seal` (square monogram), `.glyph-plate` (salmon Aa slab) and `.crop-marks` (four corner brackets). Use them as punctuation — one ornament per viewport, always `aria-hidden`, never as decorative noise.
 
-The field guide deliberately shows a small core kit: buttons, form controls, feedback, tabs, a data table, a dialog and toasts. Add new components sparingly and only if they follow the four rules.
+The field guide deliberately shows a small core kit: buttons, form controls, feedback (including hatch progress and braille loading), tabs with keycap hints, readouts, an icon & graphics sheet, a data table, a dialog, toasts and a reference dashboard. Add new components sparingly and only if they follow the four rules.
+
+### Signature extensions
+
+The house kit extends beyond the core controls in four ways, all dependency-free and cut in our own tokens (0px radius, one salmon accent, IBM Plex Mono, flat fills, soft shadows):
+
+- **Hatch progress** — a monospace `/` track with completed, pending and unknown states.
+- **Braille loading** — a pure-CSS ten-frame stepped spinner.
+- **Keycaps and trails** — square `Kbd` keys and the `// A > B` mono section trail.
+- **Readouts and states** — joined metric strips, fact grids and left-aligned empty states.
+
+House rules keep out:
+
+- animated gradient travelling-edge buttons (gradients are banned),
+- dithered/noise textures and hatch backgrounds made from CSS gradients (the page stays flat, so our hatch is literal monospace type),
+- rounded chip/keycap geometry and extra saturated brand colours (one accent, square corners).
+
+Sentence-case table overrides are also rejected; our mono labels and table headers stay uppercase.
+
+### Icons & graphics
+
+The sprite at the top of `index.html` is the single source for the house icon set. Every glyph sits on a 24px grid with 1.75px stroke, square caps and miter joins; circular shapes are banned, so even the magnifier lens is a square. When adding a glyph, match those rules and add a labelled tile to the **G Icons & graphics** panel.
+
+The graphic ornaments are tiny utility classes:
+
+| Class | Recipe | Use |
+| --- | --- | --- |
+| `.ornament-rule` | Hairline — three 5px squares — hairline | Footer and section punctuation |
+| `.seal` | 1px salmon square with italic serif monogram | Brand or empty-state mark |
+| `.glyph-plate` | Salmon slab with italic serif `Aa` | Hero and specimen art |
+| `.crop-marks` | Four 10px L-brackets on a hairline frame | Framing a specimen or image |
+
+All four are `aria-hidden`, square and flat. They are the only decorative additions permitted; do not turn them into textures, gradients or background patterns.
+
+## 7. Dashboard guidelines
+
+The **06 Dashboard** section of `index.html` is the reference composition for any MFC console. It uses only tokens and kit components — no one-off styles.
+
+### Anatomy
+
+1. **Chrome strip.** `// Workspace > Overview` trail on the left; one status line (square mark + text) and a mono sync readout on the right, closed by a hairline. Keep it chrome, not content.
+2. **Title block.** Short italic serif title, a one-line mono lede, then actions aligned to the baseline. At most one primary button on the whole dashboard surface; everything else is ghost or glass.
+3. **Metric strip.** 3–4 joined KPI cells. Only the first (lead) cell inverts to salmon. Each cell has an uppercase mono label, an italic serif figure and a faint mono caption that names the unit or comparison. Never abbreviate into cryptic labels.
+4. **Workspace row.** A 2:1 grid: the wide column holds the work queue (table, list or workflow); the narrower rail holds system status, keyboard shortcuts and secondary detail. Cards butt to 1px hairlines on solid or field fills inside one solid frame — no nested glass.
+5. **State cards.** Show rollout/pending work with hatch progress, loading with the braille spinner plus hatch or skeleton, and a calm empty state with a single action.
+6. **Feedback.** Toasts confirm async actions; alerts stay inline for issues. Never show both for the same event.
+
+### Rules for intuitive dashboards
+
+- Read top-left to bottom-right: status → KPIs → work queue → detail. Put the single most important figure in the lead cell.
+- Cap the strip at four metrics; move secondary numbers into tables or fact grids.
+- Pair every status colour with a square mark and a word. Colour alone never communicates state.
+- Keep tables scannable: uppercase mono headers, 11px mono cells, hairline row dividers, salmon-tinted hover, right-aligned icon actions and horizontal scroll with keyboard focus.
+- Design all four async states before the happy path: loading (spinner/hatch), pending (warning sliver), empty (mark + line + one action), error (alert/tone).
+- Make shortcuts real and quiet: `/` focuses the dashboard filter, `T` toggles the theme, `← → Home End` move tabs, `Esc` closes dialogs or clears the filter. Show them as square keycaps in the rail; never hide essential actions behind tooltip-only trivia.
+- Copy leads with the decision: "No open incidents", "2 pending", "Synced 2 min ago". Prefer sentence-like labels over jargon.
+- Density: 34px compact controls (`btn--sm`) in toolbars, 42px default actions, 52px hero actions; 16–20px card padding; 12–14px grid gaps; 32px minimum touch targets.
+- Modal dialogs are for consequential confirmation only; routine dashboard work happens inline.
+- Motion is state-only: no animated gradients, no ambient loops. Everything stops under `prefers-reduced-motion: reduce`.
+- Mobile: metrics wrap to 2×2 then 1 column, the workspace row stacks main before rail, tables scroll horizontally and the filter goes full width.
+
+### Don't
+
+- Don't put two salmon fills in one row or use salmon for status — use the functional signals.
+- Don't stack glass panes or place glass behind long-form copy.
+- Don't round cards, pills, keycaps or progress tracks.
+- Don't build charts or hatch patterns from CSS gradients, and don't add decorative noise.
+- Don't hide labels behind icon-only controls without an accessible name.
+- Don't animate a second loading signal on a surface that already states its status in words.
+
+### Ship checklist
+
+- [ ] One primary action, one lead metric, one clear next step.
+- [ ] The page is understandable in five seconds from figures and captions alone.
+- [ ] Loading, pending, empty and error states are all present.
+- [ ] Every status has square mark + text; contrast clears AA in both Ink and Paper.
+- [ ] Keyboard: `/`, `T`, tab arrows, `Home/End`, `Esc` all work and are visible as keycaps where shown.
+- [ ] Zero radius, no gradients, no hard-offset shadows, no nested glass.
 
 ---
 
-## 7. Accessibility and motion
+## 8. Accessibility and motion
 
 - Use the supplied `:focus-visible` ring: 2px `--focus`, 3px offset. On salmon surfaces use Ink for the ring (see `.adopt`).
 - Keep body text at AA contrast or better; use the semantic table above. `--text-muted` and `--text-faint` both clear 4.5:1 on their intended backgrounds.
 - Interactive controls are real `<button>`, `<a>`, `<input>`, `<select>` and `<dialog>` elements. The tab widget implements arrow, Home and End keys; the menu closes on Escape and outside click.
+- The dashboard filter is a labelled text field; `/` focuses it outside other inputs, Escape clears or blurs it, and the visible count is announced through `aria-live="polite"`.
+- The theme shortcut `T` is ignored while typing in an input, textarea, select or editable specimen.
+- Decorative keycap hints, icon-sheet glyphs, graphic ornaments and hatch/spinner glyph layers are `aria-hidden`; the real keyboard behaviour and `role="progressbar"` values carry the accessible name and state. Unknown progress omits `aria-valuenow`.
 - Editable specimens keep native text-editing behaviour.
-- All scroll-reveal motion is skipped under `prefers-reduced-motion: reduce`; animations collapse to 0.01ms.
-- Touch targets are at least 32px for compact controls and 42–52px for primary actions.
+- All scroll-reveal motion is skipped under `prefers-reduced-motion: reduce`; animations collapse to 0.01ms. The braille spinner freezes on its first frame and hatch crawls stop.
+- Touch targets are at least 32px for compact controls (34px `btn--sm`) and 42–52px for primary actions.
 - Content remains usable without backdrop blur via the solid fallbacks.
 
 ---
 
-## 8. Do / don't
+## 9. Do / don't
 
 | Do | Don't |
 | --- | --- |
 | Use `#FA8072` for primary action and identity | Introduce a second saturated brand colour |
 | Set all headings in Instrument Serif Italic 400 | Bold headings or use serif for paragraphs |
 | Set body copy in IBM Plex Mono with max 68ch | Set long paragraphs in a proportional or serif face |
-| Use flat fills, blur, hairlines and hard shadows | Use gradient washes, glossy highlights or bevels |
+| Use flat fills, blur, hairlines and soft shadows | Use gradient washes, glossy highlights, bevels or hard offset shadows |
 | Keep every corner at 0px, including radio and check controls | Use pills, circles, rounded images or round scrollbars |
 | Use salmon as a surface or accent border | Use `#FA8072` as body text on Paper (use `--accent-text`) |
 | Smoke glass with ink when it floats over bright fills | Stack three or more glass layers |
+| Build hatch progress from monospace glyphs and square keycaps from borders | Fake hatch textures with gradients or use pill keycaps |
 | Label icon-only buttons for assistive tech | Rely on colour alone to communicate state |
 
 ---
 
-## 9. Fonts and credits
+## 10. Fonts and credits
 
 - **Instrument Serif** — © 2022 The Instrument Serif Project Authors, SIL Open Font License 1.1 (`assets/fonts/OFL-InstrumentSerif.txt`).
 - **IBM Plex Mono** — © 2017 IBM Corp., SIL Open Font License 1.1 (`assets/fonts/OFL-IBMPlexMono.txt`).

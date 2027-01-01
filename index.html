@@ -34,6 +34,25 @@
     <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
     <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 14v6h16v-6"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 9v5M12 17v.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><rect x="4" y="4" width="12" height="12"/><path d="M16 16l4 4"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16M7 12h10M10 19h4"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 8h3M11 8h9M4 16h10M18 16h2"/><rect x="7" y="5" width="4" height="6"/><rect x="14" y="13" width="4" height="6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16M15 4v16"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M7 9l3 3-3 3M12 15h5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10"/><path d="M8 10V5h8v5M12 14v2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 8H5v8h5M14 8h5v8h-5M9 12h6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7"/><rect x="4" y="13" width="16" height="7"/><path d="M7 7.5h2M16 7.5h1M7 16.5h2M16 16.5h1"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v4l3 2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4z"/><path d="M14 6l4 4"/></symbol>
   </svg>
 
   <header class="site-header" id="site-header">
@@ -50,11 +69,13 @@
         <a class="nav-link" href="#typography">Typography</a>
         <a class="nav-link" href="#material">Material</a>
         <a class="nav-link" href="#components">Components</a>
+        <a class="nav-link" href="#dashboard">Dashboard</a>
       </nav>
       <div class="header-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Ink. Switch to Paper theme.">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: Ink. Switch to Paper theme. Shortcut: T.">
           <span class="theme-mark" aria-hidden="true"><i></i></span>
           <span class="theme-label" id="theme-label">Ink</span>
+          <kbd class="kbd theme-key" aria-hidden="true">T</kbd>
         </button>
         <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
           <span></span><span></span><span></span>
@@ -69,7 +90,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal"><span class="eyebrow-mark" aria-hidden="true"></span>MFC Design System · Version 1.0</p>
+          <p class="eyebrow reveal"><span class="eyebrow-mark" aria-hidden="true"></span>MFC Design System · Version 1.2</p>
           <h1 class="hero-title reveal" id="hero-title">Soft colour.<br><span class="accent">Sharp edges.</span></h1>
           <p class="hero-lede reveal">A small design system built around one warm coral, frosted glass and two typefaces: an italic serif for headings, a monospace for everything else.</p>
           <div class="hero-actions reveal">
@@ -95,7 +116,7 @@
     <section class="section" id="foundations" aria-labelledby="foundations-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker"><span>01</span>Foundations</p>
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">I</span>Foundations</p>
           <div class="section-heading-row">
             <h2 class="section-title" id="foundations-title">Four rules,<br><span class="accent">no exceptions.</span></h2>
             <p class="section-intro">A small set of firm decisions keeps every MFC interface calm, recognisable and a little sharp.</p>
@@ -127,7 +148,7 @@
     <section class="section section--tint" id="colour" aria-labelledby="colour-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker"><span>02</span>Colour</p>
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">II</span>Colour</p>
           <div class="section-heading-row">
             <h2 class="section-title" id="colour-title">One coral,<br><span class="accent">carefully spent.</span></h2>
             <p class="section-intro">Salmon 500 anchors every surface. Warm neutrals carry the layout, and colour is spent only where it means something.</p>
@@ -233,7 +254,7 @@
     <section class="section" id="typography" aria-labelledby="typography-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker"><span>03</span>Typography</p>
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">III</span>Typography</p>
           <div class="section-heading-row">
             <h2 class="section-title" id="typography-title">A serif for feeling.<br><span class="accent">A mono for fact.</span></h2>
             <p class="section-intro">Instrument Serif Italic gives headings a pulse. IBM Plex Mono keeps every paragraph precise.</p>
@@ -299,7 +320,7 @@
     <section class="section section--tint" id="material" aria-labelledby="material-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker"><span>04</span>Material</p>
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">IV</span>Material</p>
           <div class="section-heading-row">
             <h2 class="section-title" id="material-title">Frosted,<br><span class="accent">never glossy.</span></h2>
             <p class="section-intro">Three depths of glass, each a translucent fill with backdrop blur, a 1px border and one quiet highlight.</p>
@@ -369,10 +390,10 @@
     <section class="section" id="components" aria-labelledby="components-title">
       <div class="container">
         <header class="section-head reveal">
-          <p class="section-kicker"><span>05</span>Components</p>
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">V</span>Components</p>
           <div class="section-heading-row">
             <h2 class="section-title" id="components-title">A kit with its<br><span class="accent">corners cut.</span></h2>
-            <p class="section-intro">A small kit built from the same decisions: glass fills, hairline borders, monospace copy and square geometry.</p>
+            <p class="section-intro">A small kit built from the same decisions — glass fills, hairline borders, monospace copy, square geometry — plus the house extensions that make it recognisable.</p>
           </div>
         </header>
 
@@ -451,19 +472,36 @@
           <article class="panel glass reveal" aria-labelledby="panel-feedback-title">
             <div class="panel-head"><span class="panel-id">C</span><h3 id="panel-feedback-title">Feedback</h3></div>
             <div class="panel-body">
+              <p class="panel-note">Tags, alerts, a slash-hatch progress bar and a braille spinner. Real monospace glyphs, flat fills, square cells.</p>
               <div class="tag-row">
-                <span class="tag tag--solid">V1.0</span>
+                <span class="tag tag--solid">V1.2</span>
                 <span class="tag tag--salmon">New</span>
                 <span class="tag"><i class="tag-dot tag-dot--success"></i>Live</span>
                 <span class="tag">Beta</span>
               </div>
               <div class="alert alert--success" role="status">
                 <span class="alert-icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
-                <div><strong>Tokens synced.</strong><p>All four applications are on v1.0.</p></div>
+                <div><strong>Tokens synced.</strong><p>All four applications are on v1.2.</p></div>
               </div>
-              <div class="progress-row">
-                <div class="progress-head"><span>Migration</span><span>72%</span></div>
-                <div class="progress-track" role="progressbar" aria-label="Migration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><i style="width:72%"></i></div>
+              <div class="alert alert--warning" role="status">
+                <span class="alert-icon" aria-hidden="true"><svg class="icon"><use href="#i-alert"/></svg></span>
+                <div><strong>Webhooks delayed.</strong><p>Two deliveries are waiting on retry.</p></div>
+              </div>
+              <div class="progress-stack">
+                <div class="progress-row">
+                  <div class="progress-head"><span>Migration</span><span>72% + 14% pending</span></div>
+                  <div class="hatch-progress" role="progressbar" aria-label="Migration progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="72 of 100, 14 pending">
+                    <span class="hatch-layer hatch-layer--track" style="--hatch-from:86%; --hatch-to:100%" aria-hidden="true"></span>
+                    <span class="hatch-layer hatch-layer--pending" style="--hatch-from:72%; --hatch-to:86%" aria-hidden="true"></span>
+                    <span class="hatch-layer hatch-layer--done" style="--hatch-from:0%; --hatch-to:72%" aria-hidden="true"></span>
+                  </div>
+                </div>
+                <div class="progress-row">
+                  <div class="progress-head"><span class="loading-label"><span class="spinner" aria-hidden="true"></span>Indexing components</span><span>In progress</span></div>
+                  <div class="hatch-progress is-unknown" role="progressbar" aria-label="Indexing components" aria-busy="true" aria-valuetext="In progress">
+                    <span class="hatch-layer hatch-layer--done" style="--hatch-from:0%; --hatch-to:100%" aria-hidden="true"></span>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
@@ -489,6 +527,12 @@
                     <p>Buttons, fields, tables and dialogs. Square, frosted and keyboard-friendly.</p>
                   </div>
                 </div>
+              </div>
+              <div class="kbd-hint">
+                <span class="kbd-group" aria-hidden="true"><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd></span>
+                <span>Move between tabs</span>
+                <span class="kbd-group" aria-hidden="true"><kbd class="kbd">Home</kbd><kbd class="kbd">End</kbd></span>
+                <span>Jump to ends</span>
               </div>
             </div>
           </article>
@@ -532,6 +576,293 @@
               </div>
             </div>
           </article>
+
+          <!-- Readouts -->
+          <article class="panel panel--wide glass reveal" aria-labelledby="panel-readouts-title">
+            <div class="panel-head"><span class="panel-id">F</span><h3 id="panel-readouts-title">Readouts</h3></div>
+            <div class="panel-body">
+              <p class="panel-note">A joined metric strip and a fact grid: figures speak in italic serif, labels and captions stay in mono. The lead cell is the only salmon fill.</p>
+              <div class="metric-strip metric-strip--three" role="group" aria-label="Design system metrics">
+                <div class="metric-cell metric-cell--lead">
+                  <span class="metric-label">Applications</span>
+                  <span class="metric-value">04</span>
+                  <span class="metric-caption">Sharing one token set</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Components</span>
+                  <span class="metric-value">12</span>
+                  <span class="metric-caption">In the core kit</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-label">Body contrast</span>
+                  <span class="metric-value">17.7</span>
+                  <span class="metric-caption">Bone on Ink, 1:1 ratio</span>
+                </div>
+              </div>
+              <dl class="fact-grid">
+                <div class="fact">
+                  <dt>Anchor</dt>
+                  <dd>Salmon 500 · #FA8072</dd>
+                </div>
+                <div class="fact">
+                  <dt>Display face</dt>
+                  <dd>Instrument Serif Italic</dd>
+                </div>
+                <div class="fact">
+                  <dt>Body face</dt>
+                  <dd>IBM Plex Mono</dd>
+                </div>
+                <div class="fact">
+                  <dt>Corners</dt>
+                  <dd>0px, every element</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+
+          <!-- Icons & graphics -->
+          <article class="panel panel--wide glass reveal" aria-labelledby="panel-icons-title">
+            <div class="panel-head"><span class="panel-id">G</span><h3 id="panel-icons-title">Icons &amp; graphics</h3></div>
+            <div class="panel-body">
+              <p class="panel-note">The house icon set on a 24px grid: 1.75px stroke, square caps and miter joins, no circular glyphs. Below it, the graphic ornaments — all built from the same squares, hairlines and italic serif as the rest of the system.</p>
+              <ul class="icon-grid" aria-label="House icons">
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span>Arrow right</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg><span>Arrow down</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg><span>Open</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Check</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span>Close</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Plus</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg><span>Minus</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Download</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>Upload</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Grid</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span>Alert</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>Info</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span>Filter</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Sliders</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-columns"/></svg><span>Columns</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Layers</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-server"/></svg><span>Server</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span>Clock</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Calendar</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>Code</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span>Terminal</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span>Link</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span>Lock</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><span>Edit</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Trash</span></li>
+                <li class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg><span>Expand</span></li>
+              </ul>
+              <div class="graphics-grid" role="group" aria-label="Graphic ornaments">
+                <div class="graphic-card">
+                  <span class="ornament-rule" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="graphic-label">Ornament rule</span>
+                </div>
+                <div class="graphic-card">
+                  <span class="seal" aria-hidden="true">M</span>
+                  <span class="graphic-label">Monogram seal</span>
+                </div>
+                <div class="graphic-card">
+                  <span class="glyph-plate" aria-hidden="true">Aa</span>
+                  <span class="graphic-label">Glyph plate</span>
+                </div>
+                <div class="graphic-card">
+                  <span class="crop-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                  <span class="graphic-label">Crop marks</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 DASHBOARD -->
+    <section class="section section--tint" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-kicker"><span class="kicker-roman" aria-hidden="true">VI</span>Dashboard</p>
+          <div class="section-heading-row">
+            <h2 class="section-title" id="dashboard-title">A console you can<br><span class="accent">read at a glance.</span></h2>
+            <p class="section-intro">A complete reference composition built only from the kit: one trail, one primary action, a lead metric, a scannable table and honest loading states.</p>
+          </div>
+        </header>
+
+        <div class="dashboard-frame reveal" role="group" aria-label="Example dashboard: workspace overview">
+          <div class="dash-topbar">
+            <nav class="section-trail" aria-label="Breadcrumb">
+              <span class="trail-root" aria-hidden="true">//</span>
+              <span>Workspace</span>
+              <span class="trail-sep" aria-hidden="true">&gt;</span>
+              <span class="trail-current" aria-current="page">Overview</span>
+            </nav>
+            <div class="dash-topbar-status">
+              <span class="status status--success"><i></i>All systems normal</span>
+              <span class="dash-meta">Synced 2 min ago</span>
+            </div>
+          </div>
+
+          <div class="dash-head">
+            <div>
+              <h3 class="dash-title">Workspace overview</h3>
+              <p class="dash-lede">Everything your team ships, in one calm surface. Filter the list, scan the signals, act once.</p>
+            </div>
+            <div class="dash-actions">
+              <button class="btn btn--ghost btn--sm" type="button" data-toast="Export queued. A CSV will be ready shortly."><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+              <button class="btn btn--primary btn--sm" type="button" data-toast="New deployment ready to configure.">New deployment <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+
+          <div class="metric-strip metric-strip--four" role="group" aria-label="Workspace metrics">
+            <div class="metric-cell metric-cell--lead">
+              <span class="metric-label">Active apps</span>
+              <span class="metric-value">04</span>
+              <span class="metric-caption">On the shared token set</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Deployments</span>
+              <span class="metric-value">38</span>
+              <span class="metric-caption">This week · +6 vs last</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Error rate</span>
+              <span class="metric-value">0.4%</span>
+              <span class="metric-caption">Last 24 hours</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Latency</span>
+              <span class="metric-value">182ms</span>
+              <span class="metric-caption">Median · edge p50</span>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="dash-col">
+              <article class="dash-card" aria-labelledby="dash-apps-title">
+                <div class="dash-card-head">
+                  <h4 id="dash-apps-title">Applications</h4>
+                  <div class="dash-card-meta-group">
+                    <span class="dash-meta" id="dash-count" aria-live="polite">4 shown</span>
+                    <label class="dash-filter" for="dash-filter">
+                      <span class="sr-only">Filter applications</span>
+                      <span class="dash-filter-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+                      <input id="dash-filter" type="text" placeholder="Filter applications…" autocomplete="off" spellcheck="false">
+                      <kbd class="kbd" aria-hidden="true">/</kbd>
+                    </label>
+                  </div>
+                </div>
+                <div class="dash-card-body">
+                  <div class="table-scroll">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Version</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Actions</span></th></tr>
+                      </thead>
+                      <tbody>
+                        <tr data-app-row>
+                          <td><span class="app-cell"><i class="app-glyph app-glyph--salmon">M</i><strong>mfc.pw</strong></span></td>
+                          <td><span class="status status--success"><i></i>Live</span></td>
+                          <td>1.2.0</td>
+                          <td>2 min ago</td>
+                          <td><button class="row-action" type="button" data-toast="Opening mfc.pw (demo)." aria-label="Open mfc.pw"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                        </tr>
+                        <tr data-app-row>
+                          <td><span class="app-cell"><i class="app-glyph">P</i><strong>mfc pages</strong></span></td>
+                          <td><span class="status status--success"><i></i>Live</span></td>
+                          <td>1.2.0</td>
+                          <td>1 hr ago</td>
+                          <td><button class="row-action" type="button" data-toast="Opening mfc pages (demo)." aria-label="Open mfc pages"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                        </tr>
+                        <tr data-app-row>
+                          <td><span class="app-cell"><i class="app-glyph">M</i><strong>MetroHop</strong></span></td>
+                          <td><span class="status status--accent"><i></i>Beta</span></td>
+                          <td>0.9.4</td>
+                          <td>Yesterday</td>
+                          <td><button class="row-action" type="button" data-toast="Opening MetroHop (demo)." aria-label="Open MetroHop"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                        </tr>
+                        <tr data-app-row>
+                          <td><span class="app-cell"><i class="app-glyph">S</i><strong>Salmon UI Kit</strong></span></td>
+                          <td><span class="status status--muted"><i></i>Draft</span></td>
+                          <td>1.2.0-rc</td>
+                          <td>Last week</td>
+                          <td><button class="row-action" type="button" data-toast="Opening Salmon UI Kit (demo)." aria-label="Open Salmon UI Kit"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button></td>
+                        </tr>
+                        <tr class="table-empty-row" id="dash-empty-row" hidden>
+                          <td colspan="5">No applications match “<span id="dash-query"></span>”. <button class="link-action" type="button" data-clear-filter>Clear filter</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </article>
+
+              <article class="dash-card" aria-labelledby="dash-rollout-title">
+                <div class="dash-card-head">
+                  <h4 id="dash-rollout-title">Token rollout</h4>
+                  <span class="dash-meta">v1.2 · 72% complete</span>
+                </div>
+                <div class="dash-card-body">
+                  <div class="progress-row">
+                    <div class="progress-head"><span>Migration</span><span>72% + 14% pending</span></div>
+                    <div class="hatch-progress" role="progressbar" aria-label="Token rollout progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" aria-valuetext="72 of 100, 14 pending">
+                      <span class="hatch-layer hatch-layer--track" style="--hatch-from:86%; --hatch-to:100%" aria-hidden="true"></span>
+                      <span class="hatch-layer hatch-layer--pending" style="--hatch-from:72%; --hatch-to:86%" aria-hidden="true"></span>
+                      <span class="hatch-layer hatch-layer--done" style="--hatch-from:0%; --hatch-to:72%" aria-hidden="true"></span>
+                    </div>
+                  </div>
+                  <ul class="dash-legend">
+                    <li><i class="legend-sq legend-sq--salmon" aria-hidden="true"></i>Complete</li>
+                    <li><i class="legend-sq legend-sq--warning" aria-hidden="true"></i>Pending</li>
+                    <li><i class="legend-sq legend-sq--track" aria-hidden="true"></i>Remaining</li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+
+            <div class="dash-col">
+              <article class="dash-card" aria-labelledby="dash-status-title">
+                <div class="dash-card-head">
+                  <h4 id="dash-status-title">System status</h4>
+                  <span class="dash-meta">Live</span>
+                </div>
+                <div class="dash-card-body">
+                  <ul class="dash-status-list">
+                    <li><span class="status status--success"><i></i>Tokens synced</span><span class="dash-meta">2m ago</span></li>
+                    <li><span class="status status--success"><i></i>Registry healthy</span><span class="dash-meta">All regions</span></li>
+                    <li><span class="status status--warning"><i></i>Webhooks delayed</span><span class="dash-meta">2 pending</span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="dash-card" aria-labelledby="dash-shortcuts-title">
+                <div class="dash-card-head">
+                  <h4 id="dash-shortcuts-title">Shortcuts</h4>
+                  <span class="dash-meta">Keyboard</span>
+                </div>
+                <div class="dash-card-body">
+                  <ul class="shortcut-list">
+                    <li><span>Filter applications</span><span class="kbd-group"><kbd class="kbd">/</kbd></span></li>
+                    <li><span>Toggle theme</span><span class="kbd-group"><kbd class="kbd">T</kbd></span></li>
+                    <li><span>Move between tabs</span><span class="kbd-group"><kbd class="kbd">←</kbd><kbd class="kbd">→</kbd></span></li>
+                    <li><span>Close dialog</span><span class="kbd-group"><kbd class="kbd">Esc</kbd></span></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="dash-card" aria-labelledby="dash-empty-title">
+                <div class="dash-card-body">
+                  <div class="dash-empty">
+                    <span class="dash-empty-mark" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    <h4 id="dash-empty-title">No open incidents</h4>
+                    <p>Every workspace is on the shared token set. Nothing needs a decision right now.</p>
+                    <button class="btn btn--ghost btn--sm" type="button" data-toast="Opening the incident runbook (demo).">Open runbook</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -553,6 +884,9 @@
   </main>
 
   <footer class="site-footer">
+    <div class="container">
+      <div class="footer-ornament ornament-rule" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="#top">
@@ -569,6 +903,7 @@
         <a href="#typography">Typography</a>
         <a href="#material">Material</a>
         <a href="#components">Components</a>
+        <a href="#dashboard">Dashboard</a>
       </nav>
       <nav class="footer-col" aria-label="Resources">
         <h3>Resources</h3>
@@ -604,7 +939,7 @@
   <script type="application/json" id="tokens-data">
   {
     "name": "MFC Design System",
-    "version": "1.0.0",
+    "version": "1.2.0",
     "radius": "0px",
     "color": {
       "salmon": { "50": "#FFF4F1", "100": "#FFE5DF", "200": "#FFC8BD", "300": "#FFAA9C", "400": "#FD9284", "500": "#FA8072", "600": "#E46657", "700": "#AC4236", "800": "#85342C", "900": "#59231D", "950": "#2C110D" },
@@ -617,6 +952,13 @@
       "label": { "family": "IBM Plex Mono", "style": "normal", "weight": 600, "size": "11px", "tracking": "0.12em", "transform": "uppercase" }
     },
     "glass": { "blur": "20px", "saturate": "140%", "border": "1px", "radius": "0px" },
+    "shadows": {
+      "style": "soft",
+      "liftSm": { "ink": "0 4px 10px rgba(0, 0, 0, 0.3)", "paper": "0 4px 10px rgba(102, 52, 36, 0.12)" },
+      "lift": { "ink": "0 10px 24px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.24)", "paper": "0 10px 24px rgba(102, 52, 36, 0.14), 0 2px 6px rgba(102, 52, 36, 0.08)" },
+      "liftLg": { "ink": "0 20px 44px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.26)", "paper": "0 20px 44px rgba(102, 52, 36, 0.18), 0 4px 12px rgba(102, 52, 36, 0.1)" }
+    },
+    "elements": { "extensions": ["hatch-progress", "braille-spinner", "kbd", "section-trail", "metric-strip", "fact-grid", "empty-state"], "house": ["icon-set", "graphic-ornaments", "roman-kickers"] },
     "spacing": { "base": "4px", "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128] },
     "semantic": {
       "ink": { "bg": "#0C0A09", "surface": "#141110", "text": "#F7F1EE", "textMuted": "#B7A9A3", "accent": "#FA8072", "accentText": "#FD9284", "onAccent": "#1B0B08", "focus": "#FFAA9C" },

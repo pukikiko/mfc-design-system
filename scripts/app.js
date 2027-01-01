@@ -15,7 +15,7 @@
     if (themeToggle) {
       const visible = theme === "ink" ? "Ink" : "Paper";
       const next = theme === "ink" ? "Paper" : "Ink";
-      themeToggle.setAttribute("aria-label", `Theme: ${visible}. Switch to ${next} theme.`);
+      themeToggle.setAttribute("aria-label", `Theme: ${visible}. Switch to ${next} theme. Shortcut: T.`);
     }
     if (themeMeta) themeMeta.setAttribute("content", theme === "ink" ? "#0C0A09" : "#F4EDE9");
     if (persist) {
@@ -32,6 +32,17 @@
       setTheme(root.getAttribute("data-theme") === "ink" ? "paper" : "ink");
     });
   }
+
+  function isTextEntry(target) {
+    return target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']");
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key !== "t" && event.key !== "T") return;
+    if (isTextEntry(event.target) || !themeToggle) return;
+    setTheme(root.getAttribute("data-theme") === "ink" ? "paper" : "ink");
+  });
 
   /* Mobile navigation ------------------------------------------------------ */
   const menuToggle = document.getElementById("menu-toggle");
@@ -68,7 +79,7 @@
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 920) closeMenu();
+      if (window.innerWidth > 1040) closeMenu();
     });
   }
 
@@ -353,8 +364,8 @@
     document.querySelectorAll(".table-scroll").forEach((wrap) => {
       const scrollable = wrap.scrollWidth > wrap.clientWidth + 1;
       if (scrollable) {
-        const card = wrap.closest(".panel");
-        const heading = card ? card.querySelector("h3") : null;
+        const card = wrap.closest(".panel, .dash-card");
+        const heading = card ? card.querySelector("h3, h4") : null;
         wrap.setAttribute("tabindex", "0");
         wrap.setAttribute("role", "region");
         wrap.setAttribute("aria-label", `${heading ? heading.textContent.trim() : "Data table"}. Scroll horizontally to see every column.`);
@@ -372,6 +383,59 @@
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(syncTableScrollers, 150);
   });
+
+  /* Dashboard filter ------------------------------------------------------- */
+  const dashFilter = document.getElementById("dash-filter");
+  const dashRows = Array.from(document.querySelectorAll("[data-app-row]"));
+  const dashEmptyRow = document.getElementById("dash-empty-row");
+  const dashQuery = document.getElementById("dash-query");
+  const dashCount = document.getElementById("dash-count");
+
+  function filterApplications() {
+    if (!dashFilter) return;
+    const query = dashFilter.value.trim().toLowerCase();
+    let visible = 0;
+    dashRows.forEach((row) => {
+      const match = !query || row.textContent.toLowerCase().includes(query);
+      row.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (dashQuery) dashQuery.textContent = dashFilter.value.trim();
+    if (dashEmptyRow) dashEmptyRow.hidden = visible !== 0;
+    if (dashCount) dashCount.textContent = `${visible} shown`;
+  }
+
+  if (dashFilter && dashRows.length) {
+    dashFilter.addEventListener("input", filterApplications);
+    dashFilter.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (dashFilter.value) {
+        dashFilter.value = "";
+        filterApplications();
+      } else {
+        dashFilter.blur();
+      }
+    });
+
+    const clearFilter = document.querySelector("[data-clear-filter]");
+    if (clearFilter) {
+      clearFilter.addEventListener("click", () => {
+        dashFilter.value = "";
+        filterApplications();
+        dashFilter.focus();
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "/" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (isTextEntry(event.target) || document.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      dashFilter.focus();
+      dashFilter.select();
+    });
+
+    filterApplications();
+  }
 
   /* Demo form -------------------------------------------------------------- */
   const demoForm = document.getElementById("demo-form");
@@ -400,7 +464,7 @@
     if (confirm) {
       confirm.addEventListener("click", () => {
         dialog.close();
-        toast("Release 1.0.0 published to four applications.", "success");
+        toast("Release 1.2.0 published to four applications.", "success");
       });
     }
 
